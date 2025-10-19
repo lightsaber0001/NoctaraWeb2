@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern & Şık Açılış Sayfası</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font'u kullanmak için ayar -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#12121e',
+                        'neon-pink': '#e81cff',
+                        'neon-purple': '#8d4bff',
+                        'text-light': '#f0f0f5',
+                        'card-dark': '#1e1e30',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ana arkaplan deseni ve animasyonu */
+        .abstract-bg {
+            background-color: #12121e; /* Koyu arka plan */
+            background-image: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+            position: relative;
+            overflow-x: hidden; /* Yatay kaydırmayı engellemek için */
+        }
+
+        /* Abstract (Soyut) Blob şekilleri için stil */
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-start), var(--color-end));
+            opacity: 0.5; /* Opaklığı azalttım */
+            filter: blur(100px); /* Bulanıklık efekti artırdım */
+            animation: moveBlob 20s infinite alternate;
+            z-index: 10; /* Hero içeriğinin altında kalması için */
+        }
+
+        /* Blob 1 */
+        .blob-1 {
+            --color-start: #e81cff;
+            --color-end: #8d4bff;
+            width: 350px;
+            height: 350px;
+            top: 5%;
+            left: 5%;
+            transform: scale(0.9);
+        }
+
+        /* Blob 2 */
+        .blob-2 {
+            --color-start: #ff00cc;
+            --color-end: #3333ff;
+            width: 450px;
+            height: 450px;
+            top: 30%;
+            right: 0%;
+            transform: scale(1.1);
+            animation-delay: 5s;
+        }
+
+        /* Blob Animasyonu */
+        @keyframes moveBlob {
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(30px, -30px) scale(1.1) rotate(15deg); }
+            100% { transform: translate(-15px, 15px) scale(0.95) rotate(-8deg); }
+        }
+
+        /* Neon buton efekti */
+        .neon-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(232, 28, 255, 0.6);
+        }
+
+        .neon-button:hover {
+            box-shadow: 0 0 25px rgba(232, 28, 255, 1), 0 0 50px rgba(141, 75, 255, 0.8);
+            transform: translateY(-2px);
+        }
+        
+        /* Card hover efekti */
+        .neon-card-hover {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .neon-card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 0 0 20px rgba(141, 75, 255, 0.4);
+        }
+
+        /* Dalga ayıracının rengini beyaz yapmak için */
+        .wave-separator svg {
+            color: #f0f0f5; /* text-light rengi */
+            display: block;
+        }
+
+        /* ÖZEL İMLEÇ (CUSTOM CURSOR) STİLLERİ */
+        body {
+            cursor: none; /* Varsayılan imleci gizle */
+        }
+        
+        #custom-cursor {
+            position: fixed;
+            width: 16px; /* Başlangıç boyutu */
+            height: 16px;
+            border: 2px solid #e81cff; /* Neon pembe border */
+            border-radius: 50%;
+            pointer-events: none; /* İmlecin altındaki elementlere tıklamayı engelleme */
+            /* Yumuşak animasyon için transition */
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, opacity 0.3s ease;
+            transform: translate(-50%, -50%); /* Tam ortalamak için */
+            z-index: 9999;
+        }
+
+        /* Etkileşimli elementlerin üzerine gelindiğinde imleci genişlet */
+        #custom-cursor.cursor-expand {
+            width: 40px; /* Genişleme boyutu */
+            height: 40px;
+            background-color: #e81cff30; /* Hafif pembe dolgu */
+            border-color: #8d4bff; /* Mor border */
+        }
+    </style>
+</head>
+<body class="font-sans abstract-bg min-h-screen">
+
+    <!-- ÖZEL İMLEÇ ELEMENTİ -->
+    <div id="custom-cursor"></div>
+
+    <!-- Abstract Blob Şekilleri -->
+    <div class="blob blob-1 hidden md:block"></div>
+    <div class="blob blob-2"></div>
+    <!-- Küçük blob kaldırıldı, blob'lar daha büyük yapıldı -->
+
+    <!-- Ana İçerik Konteyneri -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30">
+
+        <!-- 1. Navigasyon Çubuğu (Header) -->
+        <header class="flex justify-between items-center py-4 md:py-6">
+            <!-- Logo - Değiştirildi: İsim "Dijital Akım" ve SVG simgesi eklendi -->
+            <div class="text-2xl font-extrabold text-text-light flex items-center">
+                <!-- Neon simge (Akım/Hız) -->
+                <svg class="w-7 h-7 mr-2 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <span class="text-white">Dijital</span><span class="text-neon-pink">Akım</span>
+            </div>
+
+            <!-- Menü Linkleri (Masaüstü) -->
+            <nav class="hidden md:flex space-x-8 text-text-light font-medium">
+                <a href="#home" class="hover:text-neon-pink transition duration-200">Anasayfa</a>
+                <a href="#services" class="hover:text-neon-pink transition duration-200">Hizmetler</a>
+                <a href="#about" class="hover:text-neon-pink transition duration-200">Hakkımızda</a>
+                <a href="#contact" class="hover:text-neon-pink transition duration-200">İletişim</a>
+            </nav>
+
+            <!-- CTA Butonu (Masaüstü) -->
+            <a href="#" class="hidden md:block bg-neon-pink text-dark-bg font-bold py-2 px-6 rounded-full shadow-lg neon-button">
+                Hemen Başla
+            </a>
+
+            <!-- Mobil Menü Butonu (Şimdilik işlevsiz, sadece görsel) -->
+            <button class="md:hidden text-text-light focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </header>
+
+        <!-- 2. Hero Alanı -->
+        <main id="home" class="text-text-light pt-16 pb-24 md:pt-24 md:pb-32">
+            <div class="flex flex-col md:flex-row items-center">
+                
+                <!-- Sol İçerik Alanı -->
+                <div class="md:w-3/5 lg:w-1/2 space-y-8 text-center md:text-left">
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold leading-tight tracking-tighter">
+                        Web <span class="text-neon-pink">Geliştirme</span> ve <br>Dijital Çözümler
+                    </h1>
+                    <p class="text-lg text-gray-400 max-w-xl mx-auto md:mx-0">
+                        Modern tasarım trendlerini, gelişmiş kullanıcı deneyimi prensipleriyle birleştirerek işinizi dijital dünyada bir adım öne taşıyoruz. Başarı hikayenizi bugün başlatalım.
+                    </p>
+                    
+                    <!-- CTA Butonları -->
+                    <div class="flex justify-center md:justify-start space-x-4 pt-4">
+                        <a href="#" class="bg-neon-pink text-dark-bg font-bold py-3 px-8 rounded-xl neon-button transition">
+                            Hemen Katıl
+                        </a>
+                        <a href="#" class="text-text-light border border-neon-purple py-3 px-8 rounded-xl font-medium hover:bg-neon-purple hover:bg-opacity-20 transition duration-300">
+                            Daha Fazla Bilgi
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sağ Görsel Alanı (Gerektiğinde buraya görsel gelebilir) -->
+                <div class="md:w-2/5 lg:w-1/2 hidden md:block relative h-64">
+                    <!-- Boş alan bırakılmıştır -->
+                </div>
+
+            </div>
+        </main>
+        
+    </div>
+
+    <!-- Dalga Ayracı -->
+    <!-- Koyu arka planı beyaz Next Section'dan ayırır -->
+    <div class="wave-separator relative z-40 -mb-1">
+        <!-- SVG Dalga: Beyaz renk (text-light) kullanır -->
+        <svg class="w-full h-auto" viewBox="0 0 1440 100" fill="currentColor" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <!-- Bu karmaşık path, daha yumuşak ve doğal bir dalga eğrisi oluşturur -->
+            <path d="M0 80 C 360 10, 720 10, 1080 80 L 1440 80 V 100 H 0 V 80 Z" fill="currentColor"/>
+        </svg>
+    </div>
+
+
+    <!-- 3. Neden Biz? / Hizmetler Bölümü (Beyaz Arkaplan) -->
+    <section id="services" class="bg-text-light py-16 sm:py-24 relative z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-base font-semibold text-neon-purple tracking-wide uppercase">Avantajlarımız</h2>
+                <p class="mt-2 text-4xl leading-8 font-extrabold tracking-tight text-dark-bg sm:text-5xl">
+                    Neden Bizi <span class="text-neon-pink">Seçmelisiniz</span>?
+                </p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+                
+                <!-- Kart 1: Hız ve Performans -->
+                <div class="p-8 bg-white shadow-xl rounded-2xl neon-card-hover border-t-4 border-neon-pink">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-neon-pink bg-opacity-10 text-neon-pink">
+                        <!-- Lightning Icon (SVG) -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    </div>
+                    <h3 class="mt-6 text-xl font-bold text-dark-bg">Ultra Hızlı Geliştirme</h3>
+                    <p class="mt-4 text-gray-500">Projelerinizi hızla hayata geçirir, pazara çıkış sürenizi minimuma indiririz. Performans odaklı çalışırız.</p>
+                </div>
+
+                <!-- Kart 2: Modern Tasarım -->
+                <div class="p-8 bg-white shadow-xl rounded-2xl neon-card-hover border-t-4 border-neon-purple">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-neon-purple bg-opacity-10 text-neon-purple">
+                        <!-- Brush Icon (SVG) -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h14a2 2 0 012 2v12a4 4 0 01-4 4h-4a2 2 0 01-2-2v-2a2 2 0 00-2-2H9a2 2 0 00-2 2v2a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="mt-6 text-xl font-bold text-dark-bg">Öncü Tasarım Anlayışı</h3>
+                    <p class="mt-4 text-gray-500">Sektördeki en son trendleri takip ederek, görsel açıdan çarpıcı ve kullanıcı dostu arayüzler tasarlarız.</p>
+                </div>
+
+                <!-- Kart 3: Tam Destek -->
+                <div class="p-8 bg-white shadow-xl rounded-2xl neon-card-hover border-t-4 border-neon-pink">
+                    <div class="flex items-center justify-center h-12 w-12 rounded-full bg-neon-pink bg-opacity-10 text-neon-pink">
+                        <!-- Support Icon (SVG) -->
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m-3.536 3.536l-3.536 3.536m3.536-3.536l3.536-3.536m-3.536 3.536L12 15m0 0v-4m0 0H9m7 0h-4"></path></svg>
+                    </div>
+                    <h3 class="mt-6 text-xl font-bold text-dark-bg">7/24 Teknik Destek</h3>
+                    <p class="mt-4 text-gray-500">Projeniz yayına alındıktan sonra da yanınızdayız. Her zaman ulaşabileceğiniz kapsamlı destek sunarız.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Alt Bilgi (Footer) -->
+    <footer class="bg-dark-bg py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="md:flex md:justify-between md:items-center">
+                <!-- Logo ve Telif Hakkı - Değiştirildi -->
+                <div class="mb-6 md:mb-0 text-center md:text-left">
+                    <div class="text-3xl font-extrabold text-text-light flex items-center justify-center md:justify-start mb-2">
+                         <!-- Neon simge (Akım/Hız) -->
+                        <svg class="w-7 h-7 mr-2 text-neon-pink" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        <span class="text-white">Dijital</span><span class="text-neon-pink">Akım</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-2">
+                        &copy; 2024 Dijital Akım. Tüm hakları saklıdır.
+                    </p>
+                </div>
+
+                <!-- Footer Menüsü -->
+                <div class="flex flex-wrap justify-center md:justify-end space-x-6">
+                    <a href="#home" class="text-sm text-gray-400 hover:text-neon-pink transition duration-200">Anasayfa</a>
+                    <a href="#services" class="text-sm text-gray-400 hover:text-neon-pink transition duration-200">Hizmetler</a>
+                    <a href="#about" class="text-sm text-gray-400 hover:text-neon-pink transition duration-200">Hakkımızda</a>
+                    <a href="#contact" class="text-sm text-gray-400 hover:text-neon-pink transition duration-200">Gizlilik</a>
+                    <a href="#contact" class="text-sm text-gray-400 hover:text-neon-pink transition duration-200">Şartlar</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.getElementById('custom-cursor');
+            // Etkileşimli elementleri seç
+            const interactiveElements = document.querySelectorAll('a, button, [role="button"], .neon-card-hover');
+
+            if (!cursor) return; // İmleç elementi yoksa çık
+
+            // 1. Mouse Takibi (İmleci hareket ettir)
+            document.addEventListener('mousemove', e => {
+                // İmleci anında fare pozisyonuna taşı (CSS transform kullanılarak daha performanslı)
+                cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%)`;
+            });
+
+            // 2. Etkileşim Takibi (Hover efekti)
+            interactiveElements.forEach(el => {
+                el.addEventListener('mouseenter', () => {
+                    cursor.classList.add('cursor-expand');
+                });
+                el.addEventListener('mouseleave', () => {
+                    cursor.classList.remove('cursor-expand');
+                });
+            });
+
+            // Mobil cihazlarda özel imleci devre dışı bırak (Mouse yok)
+            if ('ontouchstart' in window) {
+                document.body.style.cursor = 'default';
+                cursor.style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
